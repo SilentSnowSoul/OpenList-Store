@@ -1,6 +1,6 @@
 # OpenList-Store
 
-OpenList 各仓库共用的 [OpenSpec](https://github.com/Fission-AI/OpenSpec) Store：跨实现的行为契约（specs）集中在本仓，各实现仓库只保留自己的 changes。
+OpenList 各仓库共用的 [OpenSpec](https://github.com/Fission-AI/OpenSpec) Store：specs 与 changes 全部集中在本仓，成员仓库是只含 `openspec/config.yaml` 的指针项目。
 
 ## 成员仓库
 
@@ -15,14 +15,15 @@ specs 中未注明适用范围的条目对所有实现均适用；仅适用于�
 
 ## 使用
 
-成员仓库首次接入时，在本仓 checkout 目录已 clone 到本机的前提下，于成员仓库根目录执行：
+新机器上 clone 并登记本仓（id 必须是 `openlist`）：
 
 ```sh
-openspec store bind <本仓的本机 checkout 路径>
+git clone https://github.com/SilentSnowSoul/OpenList-Store.git ~/codebase/OpenList-Store
+openspec store register ~/codebase/OpenList-Store --id openlist
 ```
 
-在本仓内创建 change：
+成员仓库的 `openspec/config.yaml` 只有一行 `store: openlist`，登记后在该仓库内直接运行 `openspec` 命令即可。
 
-```sh
-openspec new change <change-id> --store openlist
-```
+## History
+
+`changes/archive/` 含从各成员仓库迁入的已归档 change。OpenList（Go）与 OpenList-Worker 同名的三个 change 以 `-openlist` / `-openlist-worker` 后缀区分。

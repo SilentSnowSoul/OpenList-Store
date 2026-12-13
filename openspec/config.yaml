@@ -1,0 +1,4 @@
+presets:
+  - repo: https://github.com/gdm257/cc-plugins
+    sha: 1dc3729804ffb1ac62336eb9c33a1ece169ca152
+    use: [default]
