@@ -2,6 +2,8 @@
 
 OpenList 各仓库共用的 [OpenSpec](https://github.com/Fission-AI/OpenSpec) Store：specs 与 changes 全部集中在本仓，成员仓库是只含 `openspec/config.yaml` 的指针项目。
 
+`GLOSSARY.md` 与 `docs/adr/` 也在本仓：术语表和 ADR 跟随 specs，约束所有实现。
+
 ## 成员仓库
 
 - OpenList（Go 主程序）
